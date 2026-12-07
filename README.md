@@ -1,5 +1,7 @@
 # Task Manager (PHP + MySQL)
 
+Live demo: http://kushal-php.infinityfreeapp.com/tasks.php
+
 A small task manager built with plain PHP, PDO, and MySQL.
 
 Before running the project, copy `includes/config.example.php` to
