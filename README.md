@@ -1,0 +1,42 @@
+# Task Manager (PHP + MySQL)
+
+A small task manager built with plain PHP, PDO, and MySQL.
+
+## Features
+- Register, log in, log out
+- Add, edit, delete tasks
+- Mark tasks done or pending
+- Filter by all / pending / completed
+- Due dates, with overdue tasks highlighted
+- Each user sees only their own tasks
+
+## Security practices used
+- Passwords hashed with `password_hash()` and checked with `password_verify()`
+- All queries use PDO prepared statements (prevents SQL injection)
+- All output escaped with `htmlspecialchars()` (prevents XSS)
+- CSRF token on every POST form
+- `session_regenerate_id()` on login
+- Every task query checks `user_id`, so users cannot touch each other's tasks
+
+## Run it locally
+1. Install XAMPP or Laragon (or PHP 8+ and MySQL separately) and start MySQL.
+2. Import the database: open phpMyAdmin, go to Import, and choose `schema.sql`.
+   Or from a terminal: `mysql -u root -p < schema.sql`
+3. Check the credentials in `includes/config.php`.
+4. Start the app:
+   - XAMPP/Laragon: put this folder inside `htdocs` (or `www`) and open `http://localhost/taskmanager`
+   - Or from this folder: `php -S localhost:8000` and open `http://localhost:8000`
+
+## Project structure
+```
+index.php        redirects to tasks or login
+register.php     sign up
+login.php        log in
+logout.php       log out
+tasks.php        list + filter tasks
+task_form.php    add / edit a task
+task_action.php  toggle done / delete (POST only)
+includes/        config, DB connection, helpers, header/footer
+assets/style.css styling
+schema.sql       database tables
+```
