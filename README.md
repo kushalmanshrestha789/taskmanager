@@ -2,6 +2,9 @@
 
 A small task manager built with plain PHP, PDO, and MySQL.
 
+Before running the project, copy `includes/config.example.php` to
+`includes/config.php` and replace its placeholder database settings.
+
 ## Features
 - Register, log in, log out
 - Add, edit, delete tasks
