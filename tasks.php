@@ -4,7 +4,7 @@ require_login();
 
 $userId = $_SESSION['user_id'];
 
-// Filter: all | pending | completed (anything else falls back to "all")
+// filter param; anything weird just falls back to all
 $filter = $_GET['filter'] ?? 'all';
 if (!in_array($filter, ['all', 'pending', 'completed'], true)) {
     $filter = 'all';
@@ -16,7 +16,7 @@ if ($filter === 'pending') {
 } elseif ($filter === 'completed') {
     $sql .= ' AND is_done = 1';
 }
-// Unfinished first, then soonest due date (tasks without a date go last)
+// pending first, then soonest due date, no-date tasks at the bottom
 $sql .= ' ORDER BY is_done ASC, due_date IS NULL, due_date ASC, id DESC';
 
 $stmt = $pdo->prepare($sql);

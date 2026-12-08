@@ -1,5 +1,5 @@
 <?php
-// Handles "toggle done" and "delete". Only accepts POST requests.
+// toggle done + delete. POST only.
 require __DIR__ . '/includes/init.php';
 require_login();
 
@@ -16,7 +16,7 @@ if (!in_array($filter, ['all', 'pending', 'completed'], true)) {
     $filter = 'all';
 }
 
-// "AND user_id = ?" means you can never change someone else's task.
+// user_id in the where clause so nobody touches someone else's tasks
 if ($action === 'toggle') {
     $stmt = $pdo->prepare('UPDATE tasks SET is_done = 1 - is_done WHERE id = ? AND user_id = ?');
     $stmt->execute([$id, $userId]);

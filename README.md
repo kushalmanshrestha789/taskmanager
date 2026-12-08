@@ -6,10 +6,10 @@ Live demo: http://kushal-php.infinityfreeapp.com/tasks.php
 
 ![Task Manager login page](assets/login-screen.png)
 
-A small task manager built with plain PHP, PDO, and MySQL.
+A small task manager built with plain PHP, PDO and MySQL. No frameworks, just the standard stuff.
 
-Before running the project, copy `includes/config.example.php` to
-`includes/config.php` and replace its placeholder database settings.
+Before you run it, copy `includes/config.example.php` to `includes/config.php`
+and fill in your database settings.
 
 ## Features
 - Register, log in, log out
@@ -19,15 +19,15 @@ Before running the project, copy `includes/config.example.php` to
 - Due dates, with overdue tasks highlighted
 - Each user sees only their own tasks
 
-## Security practices used
-- Passwords hashed with `password_hash()` and checked with `password_verify()`
-- All queries use PDO prepared statements (prevents SQL injection)
-- All output escaped with `htmlspecialchars()` (prevents XSS)
+## Security notes
+- Passwords hashed with `password_hash()`, checked with `password_verify()`
+- PDO prepared statements everywhere, so no SQL injection
+- Output escaped with `htmlspecialchars()` (the `e()` helper)
 - CSRF token on every POST form
 - `session_regenerate_id()` on login
-- Every task query checks `user_id`, so users cannot touch each other's tasks
+- Every task query checks `user_id`, so users can't touch each other's tasks
 
-## Run it locally
+## Running it locally
 1. Install XAMPP or Laragon (or PHP 8+ and MySQL separately) and start MySQL.
 2. Import the database: open phpMyAdmin, go to Import, and choose `schema.sql`.
    Or from a terminal: `mysql -u root -p < schema.sql`

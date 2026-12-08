@@ -7,7 +7,7 @@ $id     = isset($_GET['id']) ? (int) $_GET['id'] : 0;
 
 $task = ['title' => '', 'description' => '', 'due_date' => ''];
 
-// Editing: load the task, but ONLY if it belongs to the logged-in user.
+// editing an existing task - only load it if it's this user's
 if ($id) {
     $stmt = $pdo->prepare('SELECT title, description, due_date FROM tasks WHERE id = ? AND user_id = ?');
     $stmt->execute([$id, $userId]);

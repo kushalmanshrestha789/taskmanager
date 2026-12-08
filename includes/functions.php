@@ -1,7 +1,7 @@
 <?php
-// Small helper functions used across the app.
+// helpers
 
-// Escape output to prevent XSS. Use on EVERY value printed into HTML.
+// escape html - use this everywhere you print user data
 function e(?string $value): string
 {
     return htmlspecialchars($value ?? '', ENT_QUOTES, 'UTF-8');
@@ -25,7 +25,7 @@ function require_login(): void
     }
 }
 
-// Flash messages: shown once, then removed.
+// flash messages (shown once, then gone)
 function set_flash(string $message, string $type = 'success'): void
 {
     $_SESSION['flash'] = ['message' => $message, 'type' => $type];
@@ -41,7 +41,7 @@ function get_flash(): ?array
     return null;
 }
 
-// CSRF protection: every POST form carries a secret token tied to the session.
+// csrf: one token per session, every form posts it back
 function csrf_token(): string
 {
     if (empty($_SESSION['csrf_token'])) {
@@ -64,7 +64,7 @@ function verify_csrf(): void
     }
 }
 
-// Returns true if $date is a real date in YYYY-MM-DD format.
+// checks a YYYY-MM-DD string is actually a real date
 function is_valid_date(string $date): bool
 {
     $d = DateTime::createFromFormat('Y-m-d', $date);

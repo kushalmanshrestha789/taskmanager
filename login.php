@@ -19,13 +19,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $user = $stmt->fetch();
 
     if ($user && password_verify($password, $user['password_hash'])) {
-        session_regenerate_id(true); // prevents session fixation
+        session_regenerate_id(true); // regen id on login, avoids session fixation
         $_SESSION['user_id']   = (int) $user['id'];
         $_SESSION['user_name'] = $user['name'];
         redirect('tasks.php');
     }
 
-    // Same message for unknown email and wrong password, so attackers can't tell which.
+    // same error no matter what failed, so you can't tell if the email exists
     $error = 'Email or password is incorrect.';
 }
 
