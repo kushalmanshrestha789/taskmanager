@@ -1,0 +1,135 @@
+:root {
+    --bg: #f5f6f8;
+    --surface: #ffffff;
+    --text: #1d2433;
+    --muted: #667085;
+    --line: #e3e6ec;
+    --primary: #1f5eff;
+    --primary-dark: #1649c9;
+    --danger: #c62828;
+    --ok-bg: #e7f6ec;
+    --ok-text: #166534;
+    --err-bg: #fdeaea;
+    --err-text: #9b1c1c;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.5;
+}
+
+a { color: var(--primary); }
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.9rem 1.5rem;
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+}
+.brand { font-weight: 700; font-size: 1.1rem; color: var(--text); text-decoration: none; }
+.topbar nav { display: flex; gap: 1rem; align-items: center; }
+.topbar nav a { text-decoration: none; }
+.who { color: var(--muted); }
+
+.container { max-width: 760px; margin: 2rem auto; padding: 0 1rem; }
+
+h1 { margin: 0 0 1rem; font-size: 1.6rem; }
+
+.card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 1.5rem;
+}
+.card.narrow { max-width: 440px; margin: 0 auto; }
+.card.empty { text-align: center; }
+
+form label { display: block; margin-bottom: 1rem; font-weight: 600; font-size: 0.95rem; }
+form input, form textarea {
+    display: block;
+    width: 100%;
+    margin-top: 0.3rem;
+    padding: 0.6rem 0.7rem;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    font: inherit;
+    font-weight: 400;
+}
+form input:focus, form textarea:focus, .btn:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 1px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 0.55rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    font-size: 0.95rem;
+    text-decoration: none;
+    cursor: pointer;
+}
+.btn:hover { background: var(--bg); }
+.btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn.primary:hover { background: var(--primary-dark); }
+.btn.small { padding: 0.3rem 0.65rem; font-size: 0.85rem; }
+.btn.danger { color: var(--danger); border-color: #f0c4c4; }
+.row { display: flex; gap: 0.6rem; }
+
+.muted { color: var(--muted); margin-bottom: 0; }
+
+.flash { padding: 0.7rem 1rem; border-radius: 6px; margin-bottom: 1rem; }
+.flash.success { background: var(--ok-bg); color: var(--ok-text); }
+.flash.error { background: var(--err-bg); color: var(--err-text); }
+
+.page-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+.page-head h1 { margin: 0; }
+
+.filters { display: flex; gap: 0.4rem; margin-bottom: 1rem; }
+.filters a {
+    padding: 0.35rem 0.9rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+.filters a.active { background: var(--text); border-color: var(--text); color: #fff; }
+
+.task-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; }
+.task {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.1rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--primary);
+    border-radius: 8px;
+}
+.task h2 { margin: 0 0 0.2rem; font-size: 1.05rem; }
+.task p { margin: 0 0 0.4rem; color: var(--muted); }
+.task.done { border-left-color: #2e9e5b; }
+.task.done h2 { text-decoration: line-through; color: var(--muted); }
+.task.overdue { border-left-color: var(--danger); }
+.due { font-size: 0.85rem; color: var(--muted); }
+.task.overdue .due { color: var(--danger); font-weight: 600; }
+
+.task-actions { display: flex; gap: 0.4rem; align-items: flex-start; flex-wrap: wrap; justify-content: flex-end; }
+.task-actions form { margin: 0; }
+
+@media (max-width: 560px) {
+    .task { flex-direction: column; }
+    .task-actions { justify-content: flex-start; }
+}
